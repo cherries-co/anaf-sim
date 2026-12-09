@@ -1,0 +1,33 @@
+{
+  "name": "anaf-sim",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local simulator of the ANAF e-Factura, OAuth2 and VAT-lookup APIs, with an admin console and a read-only SPV view per company",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "dev": "node --watch src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "fast-xml-parser": "^5.12.1",
+    "fast-xml-validator": "^1.4.4",
+    "fflate": "^0.8.4",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  }
+}

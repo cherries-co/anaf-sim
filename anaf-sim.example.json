@@ -1,0 +1,31 @@
+{
+  "companies": [
+    {
+      "cui": "12345674",
+      "name": "Example SRL",
+      "vatPayer": true,
+      "registrationNumber": "J08/1234/2020",
+      "address": "Str. Exemplu 10",
+      "city": "Brașov",
+      "county": "RO-BV",
+      "postalCode": "500001",
+      "iban": "RO49BTRL01301205A12345XX"
+    }
+  ],
+  "users": [
+    { "id": "dev", "name": "Developer", "cuis": ["12345674"] },
+    { "id": "customer", "name": "Customer accountant", "cuis": ["23456783"] }
+  ],
+  "apps": [
+    {
+      "name": "erp-dev",
+      "clientId": "erp-dev",
+      "clientSecret": "change-me",
+      "redirectUris": ["http://localhost:3000/api/anaf/oauth/callback"]
+    }
+  ],
+  "settings": {
+    "processingDelaySeconds": 10,
+    "validation": "anaf"
+  }
+}
