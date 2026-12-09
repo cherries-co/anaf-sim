@@ -237,6 +237,14 @@ export const consoleRoutes = (context: AppContext) => {
         </div>
         ${notice(c)}
         ${
+          upload.forcedOutcome === 'upload-lost-response'
+            ? html`<div class="notice warn">
+                An "upload-lost-response" fault lost this upload's answer: the client got HTTP 502 and never received
+                index_incarcare ${upload.uploadIndex}.
+              </div>`
+            : ''
+        }
+        ${
           pending
             ? html`<div class="notice warn">
                 Processing — validates at

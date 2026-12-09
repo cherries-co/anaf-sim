@@ -27,6 +27,10 @@ import {
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 const RETENTION_MS = 60 * DAY_MS
 
+/** What a proxy in front of ANAF answers when the backend's reply is lost. */
+const BAD_GATEWAY_PAGE =
+  '<html><head><title>502 Bad Gateway</title></head><body><center><h1>502 Bad Gateway</h1></center></body></html>\n'
+
 const ROOT_FOR_STANDARD: Record<Upload['standard'], string> = {
   UBL: 'Invoice',
   CN: 'CreditNote',
@@ -157,6 +161,8 @@ export const efacturaRoutes = (context: AppContext) => {
         typeCode: null,
       })
       c.set('uploadIndex', uploadIndex)
+      // ANAF kept the upload, but the answer carrying its index never arrives.
+      if (fault === 'upload-lost-response') return c.html(BAD_GATEWAY_PAGE, 502)
       return uploadAccepted(c, uploadIndex, now)
     })
 

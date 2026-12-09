@@ -378,6 +378,37 @@ describe('faults', () => {
     const released = await (await sim.authed(seller, `/prod/FCTEL/rest/stareMesaj?id_incarcare=${stuck}`)).text()
     expect(sim.attribute(released, 'stare')).toBe('ok')
   })
+
+  it('upload-lost-response keeps the upload but loses the answer carrying its index', async () => {
+    const sim = createHarness()
+    const seller = (await sim.login('seller.user')).access_token
+    await sim.request('/api/admin/faults', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: 'upload-lost-response' }),
+    })
+
+    const lost = await sim.upload(seller, INVOICE, { standard: 'UBL', cif: SELLER_CUI })
+    expect(lost.status).toBe(502)
+    expect(await lost.text()).not.toContain('index_incarcare')
+
+    sim.advance(5_000)
+    const list = (await (
+      await sim.authed(seller, `/prod/FCTEL/rest/listaMesajeFactura?zile=1&cif=${SELLER_CUI}&filtru=T`)
+    ).json()) as { mesaje: { id: string; id_solicitare: string; tip: string }[] }
+    expect(list.mesaje).toHaveLength(1)
+    const [sent] = list.mesaje
+    expect(sent?.tip).toBe('FACTURA TRIMISA')
+    expect(sim.store.uploads.get(sent?.id_solicitare ?? '')?.status).toBe('ok')
+
+    const zip = await sim.authed(seller, `/prod/FCTEL/rest/descarcare?id=${sent?.id}`)
+    const entries = unzipSync(new Uint8Array(await zip.arrayBuffer()))
+    expect(new TextDecoder().decode(entries[`${sent?.id_solicitare}.xml`])).toBe(INVOICE)
+
+    // One-shot: the next upload answers normally.
+    const next = await sim.upload(seller, OTHER_INVOICE, { standard: 'UBL', cif: SELLER_CUI })
+    expect(sim.attribute(await next.text(), 'index_incarcare')).toMatch(/^\d{10}$/)
+  })
 })
 
 describe('VAT lookup', () => {

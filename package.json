@@ -1,6 +1,6 @@
 {
   "name": "anaf-sim",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Local simulator of the ANAF e-Factura, OAuth2 and VAT-lookup APIs, with an admin console and a read-only SPV view per company",
   "license": "UNLICENSED",

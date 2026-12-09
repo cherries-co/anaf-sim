@@ -88,7 +88,8 @@ Quotas follow ANAF's published limits; you can turn them off in Settings.
 
 **Faults** are armed in Settings or with `POST /api/admin/faults {"kind": …}`. Each fires once, on the next call that would otherwise succeed:
 
-- `upload-rejected`, `upload-http-500`
+- `upload-rejected`, `upload-http-500`: the upload is refused and not recorded
+- `upload-lost-response`: the upload is recorded and processed normally (messages, `descarcare`), but the client gets HTTP 502 instead of its `index_incarcare`
 - `nok`, `xml-errors`
 - `stuck`: the upload stays `in prelucrare` until the faults are cleared
 - `token-rejected`, `rate-limited`
